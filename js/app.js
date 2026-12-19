@@ -92,6 +92,13 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
+function safeUrl(url, allowMailto = false) {
+  const raw = String(url ?? '').trim();
+  if (/^https?:\/\//i.test(raw)) return raw;
+  if (allowMailto && /^mailto:/i.test(raw)) return raw;
+  return '#';
+}
+
 let toastTimer = null;
 function showToast(msg) {
   dom.toast.textContent = msg;
@@ -265,7 +272,7 @@ function getContactShLines() {
     { html: '' },
     ...PROFILE.contacts.map(c => ({
       action: () => copyText(c.copy, c.key),
-      html: `<span class="md-key">${esc(c.key.toUpperCase().padEnd(9, ' '))}</span>=<a class="md-link" href="${esc(c.href)}" target="_blank" rel="noopener">"${esc(c.label)}"</a>  <span class="md-muted"># click line to copy</span>`
+      html: `<span class="md-key">${esc(c.key.toUpperCase().padEnd(9, ' '))}</span>=<a class="md-link" href="${esc(safeUrl(c.href, true))}" target="_blank" rel="noopener noreferrer">"${esc(c.label)}"</a>  <span class="md-muted"># click line to copy</span>`
     })),
     { html: '' },
     { html: `<span class="md-muted">echo "Open for Fall 2027 CS/CE admissions, research &amp; engineering collabs."</span>` }
@@ -389,7 +396,7 @@ function renderContactCatHTML() {
       ${items.map(c => `
         <div class="contact-cat-row">
           <span class="contact-cat-key">${esc(c.key)}</span>
-          <a class="contact-cat-val" href="${esc(c.href)}" target="_blank" rel="noopener">${esc(c.label)}</a>
+          <a class="contact-cat-val" href="${esc(safeUrl(c.href, true))}" target="_blank" rel="noopener noreferrer">${esc(c.label)}</a>
           <button class="copy-mini" data-copy="${esc(c.copy)}" data-label="${esc(c.key)}">copy</button>
         </div>`).join('')}
     </div>`;
@@ -740,8 +747,8 @@ function renderProjectInspector() {
         <div class="inspector-title-row">
           <h2 class="inspector-title">${esc(repo.name)}</h2>
           <div class="inspector-actions">
-            ${repo.homepage ? `<a class="action-btn" href="${esc(repo.homepage)}" target="_blank" rel="noopener">live ↗</a>` : ''}
-            <a class="action-btn primary" href="${esc(repo.url)}" target="_blank" rel="noopener">github ↗</a>
+            ${repo.homepage ? `<a class="action-btn" href="${esc(safeUrl(repo.homepage))}" target="_blank" rel="noopener noreferrer">live ↗</a>` : ''}
+            <a class="action-btn primary" href="${esc(safeUrl(repo.url))}" target="_blank" rel="noopener noreferrer">github ↗</a>
           </div>
         </div>
         <p class="inspector-sub">${esc(repo.description)}</p>
