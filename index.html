@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="vantablack">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <title>Nurmukhammad Khusanov — Embedded &amp; Linux Systems</title>
+  <meta name="description" content="Nurmukhammad Khusanov — Embedded Systems, Linux/Wayland Architecture & Full-Stack Developer. Arch Linux + Hyprland + Neovim OLED Portfolio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Cpath d='M16 5L6 27h4.2l2.1-4.8h7.4l2.1 4.8H26L16 5zm0 7.6l2.4 5.8h-4.8L16 12.6z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="booting">
+  <div class="os-shell" id="os-shell">
+    <!-- Waybar Top Bar -->
+    <header class="waybar" role="banner">
+      <div class="waybar-left">
+        <button class="arch-btn" id="arch-btn" title="System Info (fastfetch)" aria-label="Arch Linux System Info">
+          <svg class="arch-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C10.9 4.7 10.2 6.4 9 8.9c.7.8 1.6 1.7 3 2.7-1.5-.6-2.6-1.2-3.4-1.9-1.5 3.1-3.8 7.5-6.6 12.3 3.2-1.8 5.7-2.9 8-3.3-.1-.5-.2-1-.2-1.5v-.1c.1-1.9 1.1-3.4 2.3-3.3 1.2.1 2.1 1.7 2 3.6 0 .4-.1.8-.2 1.2 2.3.4 4.8 1.5 8.1 3.4-.6-1.1-1.1-2.1-1.7-3.1-.8-.6-1.7-1.5-3.4-2.4 1.2.3 2 .7 2.7 1.1C15.1 9.5 14.3 7.6 12 2z"/>
+          </svg>
+        </button>
+
+        <nav class="workspaces" aria-label="Hyprland Workspaces">
+          <button class="ws-pill active" data-ws="bio" title="Workspace 1 (Press 1)">
+            <span class="ws-num">1:</span>bio<span class="ws-dot"></span>
+          </button>
+          <button class="ws-pill" data-ws="projects" title="Workspace 2 (Press 2)">
+            <span class="ws-num">2:</span>projects<span class="ws-dot"></span>
+          </button>
+          <button class="ws-pill" data-ws="contact" title="Workspace 3 (Press 3)">
+            <span class="ws-num">3:</span>contact<span class="ws-dot"></span>
+          </button>
+        </nav>
+
+        <span class="waybar-sep" aria-hidden="true">•</span>
+        <span class="waybar-crumb" id="waybar-crumb">nvim ~/portfolio/README.md</span>
+      </div>
+
+      <div class="waybar-right">
+        <div class="waybar-media" id="waybar-media" title="Toggle ambient music (press m)">
+          <button class="media-play-btn" id="waybar-play" aria-label="Play or pause background music">▶</button>
+          <span class="media-track" id="waybar-track">ask_eternity.mp3</span>
+          <button class="media-next-btn" id="waybar-next" title="Next track (press n)" aria-label="Next track">⏭</button>
+        </div>
+        <span class="waybar-sep hide-md" aria-hidden="true">•</span>
+        <span class="waybar-meta hide-md" id="gh-sync-status" title="GitHub API Live Sync">
+          <span class="sync-dot"></span><span id="gh-repo-pill">29 repos</span>
+        </span>
+        <span class="waybar-sep hide-md" aria-hidden="true">•</span>
+        <span class="waybar-meta hide-sm" id="uz-clock" title="Gulistan, Uzbekistan Time (UZT)">UZT --:--</span>
+        <span class="waybar-sep hide-sm" aria-hidden="true">•</span>
+        <span class="status-badge" title="Fall 2027 CS/CE Undergraduate Applicant">
+          2027-READY<span class="badge-dot"></span>
+        </span>
+        <button class="waybar-icon-btn" id="theme-toggle" title="Toggle Vantablack / White theme (t)" aria-label="Toggle theme">◐</button>
+        <button class="waybar-icon-btn" id="help-btn" title="Keybindings (?)" aria-label="Keyboard shortcuts">?</button>
+      </div>
+    </header>
+
+    <!-- Mobile Pane Switcher -->
+    <div class="mobile-pane-bar" role="tablist" aria-label="Mobile Pane Switcher">
+      <button class="mobile-pane-btn active" data-pane="left" role="tab" aria-selected="true" id="mobile-left-label">nvim — README.md</button>
+      <button class="mobile-pane-btn" data-pane="right" role="tab" aria-selected="false" id="mobile-right-label">zsh — terminal</button>
+    </div>
+
+    <!-- Hyprland Tiling Stage -->
+    <main class="tiling-stage" id="tiling-stage">
+      <!-- LEFT PANE (Neovim / Telescope / Contact Buffer) -->
+      <section class="hypr-window active-window" id="pane-left" data-pane="left" tabindex="-1" aria-label="Editor Window">
+        <div class="win-tabs" id="left-tabs" role="tablist">
+          <!-- Populated dynamically per workspace -->
+        </div>
+
+        <div class="win-body" id="left-body">
+          <!-- Populated dynamically per workspace -->
+        </div>
+
+        <!-- Neovim Statusline -->
+        <div class="nvim-footer">
+          <div class="nvim-statusline">
+            <div class="status-left">
+              <span class="mode-pill" id="vim-mode">NORMAL</span>
+              <span class="status-branch" id="status-branch">main</span>
+              <span class="status-file" id="status-file">README.md</span>
+            </div>
+            <div class="status-right">
+              <span class="status-ft" id="status-ft">markdown</span>
+              <span class="status-div">|</span>
+              <span class="status-enc hide-xs">utf-8</span>
+              <span class="status-div hide-xs">|</span>
+              <span class="status-pos" id="status-pos">1:1</span>
+            </div>
+          </div>
+
+          <div class="nvim-cmdline" id="nvim-cmdline">
+            <div class="cmd-hints" id="cmd-hints">
+              <button class="cmd-hint" data-cmd=":help">:help</button>
+              <button class="cmd-hint" data-cmd=":projects">:projects</button>
+              <button class="cmd-hint" data-cmd=":contact">:contact</button>
+              <button class="cmd-hint" data-cmd=":theme">:theme</button>
+              <button class="cmd-hint" data-cmd=":github">:github</button>
+            </div>
+            <form class="cmd-form hidden" id="cmd-form" autocomplete="off">
+              <span class="cmd-prefix">:</span>
+              <input type="text" id="cmd-input" class="cmd-input" spellcheck="false" aria-label="Vim command line" placeholder="help | bio | projects | contact | theme | q" />
+            </form>
+            <div class="cmd-msg hidden" id="cmd-msg"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Draggable Hyprland Split Handle -->
+      <div class="split-handle" id="split-handle" role="separator" aria-orientation="vertical" aria-label="Resize windows" title="Drag to resize panes (double-click to reset)">
+        <span class="split-grip"></span>
+      </div>
+
+      <!-- RIGHT PANE (Interactive Terminal / Project Telemetry Inspector / Composer) -->
+      <section class="hypr-window" id="pane-right" data-pane="right" tabindex="-1" aria-label="Terminal and Inspector Window">
+        <div class="win-tabs" id="right-tabs">
+          <!-- Populated dynamically per workspace -->
+        </div>
+
+        <div class="win-body" id="right-body">
+          <!-- Populated dynamically per workspace -->
+        </div>
+
+        <!-- CAVA Audio Visualizer Sub-Pane -->
+        <div class="cava-pane" id="cava-pane">
+          <div class="cava-header">
+            <span class="cava-title"><span class="cava-dot" id="cava-dot"></span>cava — pipewire</span>
+            <div class="cava-controls">
+              <button class="cava-btn" id="cava-prev" title="Previous track">[prev]</button>
+              <button class="cava-btn cava-play-btn" id="cava-play" title="Play/Pause (m)">[▶ play]</button>
+              <button class="cava-btn" id="cava-next" title="Next track (n)">[next]</button>
+              <button class="cava-btn" id="cava-hide" title="Hide cava (:cava)">[×]</button>
+            </div>
+          </div>
+          <canvas class="cava-canvas" id="cava-canvas"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Keybindings Modal (?) -->
+  <div class="modal-backdrop hidden" id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div class="modal-window">
+      <div class="modal-header">
+        <span id="help-modal-title">hyprland + nvim // keybindings</span>
+        <button class="modal-close" id="help-close" aria-label="Close">[esc]</button>
+      </div>
+      <div class="modal-content">
+        <div class="kb-group">
+          <div class="kb-title">Workspaces &amp; Focus</div>
+          <div class="kb-row"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd><span>Switch workspace (bio / projects / contact)</span></div>
+          <div class="kb-row"><kbd>h</kbd> / <kbd>l</kbd><span>Focus left / right Hyprland window</span></div>
+          <div class="kb-row"><kbd>t</kbd><span>Toggle Vantablack OLED / White theme</span></div>
+          <div class="kb-row"><kbd>m</kbd> / <kbd>n</kbd><span>Play/Pause ambient music / Next track</span></div>
+          <div class="kb-row"><kbd>?</kbd><span>Toggle this keybindings overlay</span></div>
+        </div>
+        <div class="kb-group">
+          <div class="kb-title">Neovim Navigation</div>
+          <div class="kb-row"><kbd>j</kbd> / <kbd>k</kbd><span>Move cursor down / up (live relative numbers)</span></div>
+          <div class="kb-row"><kbd>gg</kbd> / <kbd>G</kbd><span>Jump to top / bottom line</span></div>
+          <div class="kb-row"><kbd>Enter</kbd><span>Open link or project under cursor</span></div>
+          <div class="kb-row"><kbd>:</kbd><span>Command mode (:bio, :projects, :contact, :theme, :q)</span></div>
+          <div class="kb-row"><kbd>/</kbd><span>Filter projects (in projects workspace)</span></div>
+        </div>
+        <div class="kb-group">
+          <div class="kb-title">Terminal Commands (Right Pane)</div>
+          <div class="kb-row"><code>fastfetch</code><span>Show live system &amp; GitHub summary</span></div>
+          <div class="kb-row"><code>ls</code> / <code>open &lt;repo&gt;</code><span>List or inspect repositories</span></div>
+          <div class="kb-row"><code>cat contact.sh</code><span>Print direct contact links</span></div>
+          <div class="kb-row"><code>stats</code> / <code>clear</code><span>Live GitHub analytics or clear screen</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
