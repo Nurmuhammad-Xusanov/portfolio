@@ -94,24 +94,25 @@ class AudioEngine {
     this.mediaGain.connect(this.master);
   }
 
-  async start() {
+  start() {
     this.ensureContext();
-    if (this.ctx.state === 'suspended') {
-      await this.ctx.resume();
-    }
     if (this.isPlaying) return;
 
     this.isPlaying = true;
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+
     const now = this.ctx.currentTime;
     this.master.gain.cancelScheduledValues(now);
     this.master.gain.setValueAtTime(Math.max(0.0001, this.master.gain.value), now);
     this.master.gain.exponentialRampToValueAtTime(this.volume, now + 0.35);
 
-    await this.playCurrentTrack();
+    this.playCurrentTrack();
     this.emit();
   }
 
-  async playCurrentTrack() {
+  playCurrentTrack() {
     clearInterval(this.stepTimer);
     this.stepTimer = null;
     if (this.audioEl) this.audioEl.pause();
@@ -121,10 +122,9 @@ class AudioEngine {
       if (this.audioEl.getAttribute('src') !== track.src) {
         this.audioEl.src = track.src;
       }
-      try {
-        await this.audioEl.play();
-      } catch {
-        // Ignore autoplay restrictions
+      const p = this.audioEl.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {});
       }
     } else {
       this.startSequencer();

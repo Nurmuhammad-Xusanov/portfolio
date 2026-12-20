@@ -32,7 +32,8 @@ const state = {
   // Interactive terminal history & log
   termHistory: [],
   termHistoryIdx: -1,
-  termEntries: []
+  termEntries: [],
+  showInitialTerm: true
 };
 
 /* ==========================================================================
@@ -414,7 +415,8 @@ function runShellCommand(raw) {
   const lower = cmd.toLowerCase();
 
   if (lower === 'clear' || lower === 'cls') {
-    state.termEntries = [{ type: 'cleared' }];
+    state.showInitialTerm = false;
+    state.termEntries = [];
     renderBioTerminal();
     return;
   }
@@ -438,7 +440,9 @@ function runShellCommand(raw) {
       break;
     case 'fastfetch':
     case 'neofetch':
-      state.termEntries.push({ cmd: input, html: renderFastfetchHTML(), rawHtml: true });
+      state.showInitialTerm = false;
+      state.termEntries = state.termEntries.filter(e => !e.isFastfetch);
+      state.termEntries.push({ cmd: input, html: renderFastfetchHTML(), rawHtml: true, isFastfetch: true });
       renderBioTerminal();
       return;
     case 'whoami':
@@ -531,18 +535,16 @@ function runShellCommand(raw) {
 }
 
 function renderBioTerminal() {
-  const isCleared = state.termEntries.length === 1 && state.termEntries[0].type === 'cleared';
   const wrap = document.createElement('div');
   wrap.className = 'terminal-wrap ws-fade';
 
   let html = '';
-  if (!isCleared) {
+  if (state.showInitialTerm) {
     html += renderFastfetchHTML();
     html += renderContactCatHTML();
   }
 
   state.termEntries.forEach(entry => {
-    if (entry.type === 'cleared') return;
     if (entry.rawHtml) {
       html += entry.html;
     } else {
@@ -1198,9 +1200,21 @@ function init() {
   // Audio & CAVA wiring
   audioEngine.onChange(syncAudioUI);
   syncAudioUI(audioEngine.getState());
-  dom.waybarPlay.addEventListener('click', () => audioEngine.toggle());
-  dom.waybarTrack.addEventListener('click', () => audioEngine.toggle());
-  dom.waybarNext.addEventListener('click', () => {
+  dom.waybarPlay.addEventListener('click', (e) => {
+    e.stopPropagation();
+    audioEngine.toggle();
+  });
+  dom.waybarTrack.addEventListener('click', (e) => {
+    e.stopPropagation();
+    audioEngine.toggle();
+  });
+  dom.waybarMedia.addEventListener('click', (e) => {
+    if (!e.target.closest('#waybar-next')) {
+      audioEngine.toggle();
+    }
+  });
+  dom.waybarNext.addEventListener('click', (e) => {
+    e.stopPropagation();
     audioEngine.nextTrack();
     showToast(`track -> ${audioEngine.getState().track.name}`);
   });
