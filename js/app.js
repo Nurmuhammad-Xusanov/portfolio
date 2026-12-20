@@ -809,36 +809,75 @@ function renderContactRight() {
       </div>
 
       <form class="composer-form" id="contact-form">
-        <div class="field-group">
-          <label class="field-label" for="msg-from">from (your name / org)</label>
-          <input class="field-input" id="msg-from" type="text" placeholder="Jane Doe — Robotics Lab" required />
+        <input type="text" name="website" id="msg-hp" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="msg-from">from (your name / org)</label>
+            <input class="field-input" id="msg-from" type="text" placeholder="Jane Doe — Robotics Lab" maxlength="120" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="msg-reply">reply to (email or @telegram)</label>
+            <input class="field-input" id="msg-reply" type="text" placeholder="you@domain.com or @handle" maxlength="120" />
+          </div>
         </div>
         <div class="field-group">
           <label class="field-label" for="msg-subject">subject</label>
-          <input class="field-input" id="msg-subject" type="text" placeholder="Collaboration / Research / Inquiry" required />
+          <input class="field-input" id="msg-subject" type="text" placeholder="Collaboration / Research / Inquiry" maxlength="160" required />
         </div>
         <div class="field-group">
           <label class="field-label" for="msg-body">message</label>
-          <textarea class="field-textarea" id="msg-body" placeholder="Write your message here..." required></textarea>
+          <textarea class="field-textarea" id="msg-body" placeholder="Write your message here..." maxlength="3000" required></textarea>
         </div>
         <div class="composer-actions">
-          <button type="submit" class="action-btn primary">open in mail client ↗</button>
+          <button type="submit" class="action-btn primary" id="contact-submit">send message →</button>
           <button type="button" class="action-btn" id="copy-email-btn">copy nursherzil@gmail.com</button>
-          <a class="action-btn" href="https://t.me/nismo_xn" target="_blank" rel="noopener">telegram @nismo_xn ↗</a>
+          <a class="action-btn" href="https://t.me/nismo_xn" target="_blank" rel="noopener noreferrer">telegram @nismo_xn ↗</a>
         </div>
+        <div class="form-status hidden" id="form-status" role="status"></div>
       </form>
     </div>
   `;
 
   const form = dom.rightBody.querySelector('#contact-form');
-  form.addEventListener('submit', (e) => {
+  const submitBtn = dom.rightBody.querySelector('#contact-submit');
+  const statusEl = dom.rightBody.querySelector('#form-status');
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const from = dom.rightBody.querySelector('#msg-from').value.trim();
+    const reply = dom.rightBody.querySelector('#msg-reply').value.trim();
     const subject = dom.rightBody.querySelector('#msg-subject').value.trim();
-    const body = dom.rightBody.querySelector('#msg-body').value.trim();
-    const mailto = `mailto:nursherzil@gmail.com?subject=${encodeURIComponent(`[Portfolio] ${subject}`)}&body=${encodeURIComponent(`From: ${from}\n\n${body}`)}`;
-    window.location.href = mailto;
-    showToast('Opening mail client...');
+    const message = dom.rightBody.querySelector('#msg-body').value.trim();
+    const website = dom.rightBody.querySelector('#msg-hp').value;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'sending...';
+    statusEl.classList.add('hidden');
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from, reply, subject, message, website })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || `HTTP ${res.status}`);
+      }
+      form.reset();
+      statusEl.textContent = '✓ Message delivered directly to Nurmukhammad.';
+      statusEl.classList.remove('hidden', 'error');
+      showToast('Message sent!');
+    } catch (err) {
+      statusEl.textContent = `! ${err.message} — fallback: opening mail client...`;
+      statusEl.classList.remove('hidden');
+      statusEl.classList.add('error');
+      const mailto = `mailto:nursherzil@gmail.com?subject=${encodeURIComponent(`[Portfolio] ${subject}`)}&body=${encodeURIComponent(`From: ${from}${reply ? ` (${reply})` : ''}\n\n${message}`)}`;
+      window.location.href = mailto;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'send message →';
+    }
   });
 
   dom.rightBody.querySelector('#copy-email-btn').addEventListener('click', () => {
