@@ -9,8 +9,8 @@ export const PROFILE = {
   experience: '4+ Years Low-Level & Full-Stack',
   githubUrl: 'https://github.com/Nurmuhammad-Xusanov',
   english: 'IELTS Academic 7.0 (L: 8.5 | R: 7.0)',
-  stack: 'C, C++, Python, Lua, Bash, TypeScript, Laravel 12',
-  hardware: 'STM32, ESP32, AVR/Arduino, nRF24L01 RF, CAN/OBD-II',
+  stack: 'C, C++, Rust, Python, Lua, Bash, Kotlin, TypeScript, Laravel 12',
+  hardware: 'STM32, ESP32-S3, AVR/Arduino, FreeRTOS, nRF24L01+, CAN/UDS',
   env: 'Arch Linux (Omarchy) + Hyprland',
   status: 'Open for CS/CE 2027 & Engineering Collabs',
   achievements: [
@@ -54,6 +54,54 @@ export const ARCH_ASCII = `                   -\`
  * Merged live with GitHub REST API data (stars, language, pushed_at, new repos).
  */
 export const FEATURED_PROJECTS = {
+  'steerlink': {
+    featured: true,
+    category: 'embedded',
+    tagline: 'STM32 + nRF24L01+ teleoperated RC car with PXN V10 wheel & ESP32-CAM FPV',
+    telemetryMode: 'ffb',
+    telemetryLabel: 'STEERLINK // STM32 + nRF24L01+ + FREERTOS',
+    stack: ['STM32', 'FreeRTOS', 'nRF24L01+', 'ESP32-CAM', 'KiCad', 'Python'],
+    highlights: [
+      'Control plane: PC (Python) -> STM32 TX -> nRF24L01+ (2.4 GHz, CRC8 binary packets) -> STM32 RX running FreeRTOS with failsafe & AEB.',
+      'Video plane: dedicated ESP32-CAM Wi-Fi MJPEG stream feeding a real-time PC telemetry HUD.',
+      'Full hardware design with KiCad schematics, custom protocol specification, and follow-up to steerduino.'
+    ],
+    diagram: `[PXN V10] ──► [PC Python HUD] ──UART──► [STM32 TX] ──2.4GHz──► [STM32 RX (FreeRTOS)]
+                    ▲                                                    │
+             [MJPEG FPV] ◄───────── [ESP32-CAM]                   [PWM / AEB / Failsafe]`
+  },
+  'zvu': {
+    featured: true,
+    category: 'linux',
+    tagline: 'Lightweight ad-free Yandex Music client for terminal (Rust) & Android (3.1 MB APK)',
+    telemetryMode: 'hypr',
+    telemetryLabel: 'ZVU // RUST RODIO + SYMPHONIA + CAVA',
+    stack: ['Rust', 'Kotlin', 'Compose', 'Media3', 'cava', 'Sixel/Kitty'],
+    highlights: [
+      'Native terminal audio engine in pure Rust (rodio + symphonia) with embedded cava visualizer in 3 modes.',
+      'Renders album art via Sixel / Kitty graphics, synced LRC lyrics, and adaptive Vantablack/White themes.',
+      'Companion Android app in Kotlin, Jetpack Compose & Media3 (~3.1 MB installed, zero ads or bloat).'
+    ],
+    diagram: `[Yandex API] ──► [Rust rodio + symphonia] ──► [ALSA / PipeWire] ──► [cava]
+       │
+       └──► [Android Kotlin + Compose + Media3 (3.1 MB APK)]`
+  },
+  'mibo': {
+    featured: true,
+    category: 'embedded',
+    tagline: 'ESP32-S3 virtual pet keychain with 1.3" OLED, MPU6050 IMU & 3D printed case',
+    telemetryMode: 'oled',
+    telemetryLabel: 'SH1106 128x64 SPI OLED // MPU6050 IMU',
+    stack: ['C++', 'ESP32-S3', 'SH1106 OLED', 'MPU6050', 'I2C/SPI', '3D CAD'],
+    highlights: [
+      'Pocket-sized ESP32-S3 Super Mini keychain reacting to taps, petting (TTP223), and shakes via MPU6050 IMU.',
+      'Expressive RoboEyes animations on a 1.3" 128x64 SH1106 SPI OLED with custom sleep/mood state machine.',
+      'Complete 3D-printable enclosure powered by a 450mAh LiPo battery and verified in Wokwi simulation.'
+    ],
+    diagram: `[MPU6050 (I2C)] ──┐
+[TTP223 Touch ] ──┼──► [ESP32-S3 Super Mini] ──SPI──► [1.3" SH1106 OLED]
+[LiPo 450mAh  ] ──┘`
+  },
   'steerduino': {
     featured: true,
     category: 'embedded',
@@ -122,12 +170,12 @@ export const FEATURED_PROJECTS = {
   'esp32-multitool': {
     featured: true,
     category: 'embedded',
-    tagline: 'ESP32-WROOM-32 2.4GHz RF MultiTool & spectrum analyzer on OLED',
+    tagline: 'ESP32-WROOM-32 2.4 GHz RF spectrum analyzer & wireless diagnostics on OLED',
     telemetryMode: 'rf',
     telemetryLabel: '2.400–2.483 GHz // SPECTRUM ANALYZER',
     stack: ['C++', 'ESP32', 'nRF24L01', 'SPI', 'SSD1306 OLED'],
     highlights: [
-      'Compact 2.4 GHz RF analysis toolkit running on ESP32-WROOM-32 with SSD1306 OLED UI.',
+      'Compact 2.4 GHz RF analysis toolkit running on ESP32-WROOM-32 with SSD1306 OLED UI (authorized research).',
       'Real-time 2.4 GHz channel energy scanner and nRF24 transceiver diagnostics over SPI.',
       'Hardware button-driven monochrome interface optimized for low-power field testing.'
     ],
@@ -220,26 +268,29 @@ export const FEATURED_PROJECTS = {
 export const FALLBACK_USER = {
   login: GITHUB_USERNAME,
   name: 'Nurmukhammad Khusanov',
-  public_repos: 29,
+  public_repos: 33,
   followers: 3,
   following: 1,
   location: 'Syrdarya, Gulistan',
-  updated_at: '2026-12-19T18:27:36Z'
+  updated_at: '2026-12-23T13:00:00Z'
 };
 
 export const FALLBACK_REPOS = [
+  { name: 'steerlink', language: 'C', stargazers_count: 0, pushed_at: '2026-12-23T00:00:00Z', description: 'STM32 + NRF24L01 teleoperated RC car controlled by a PXN V10 Ultra wheel with ESP32-CAM FPV', html_url: 'https://github.com/Nurmuhammad-Xusanov/steerlink', homepage: '' },
+  { name: 'zvu', language: 'Kotlin', stargazers_count: 1, pushed_at: '2026-12-22T00:00:00Z', description: 'Lightweight, ad-free Yandex Music client for Linux terminal (Rust) and Android (3.1 MB APK)', html_url: 'https://github.com/Nurmuhammad-Xusanov/zvu', homepage: '' },
+  { name: 'mibo', language: 'C++', stargazers_count: 0, pushed_at: '2026-12-22T00:00:00Z', description: 'ESP32-S3 Super Mini virtual pet keychain with 1.3 inch OLED, MPU6050, and 3D printable case', html_url: 'https://github.com/Nurmuhammad-Xusanov/mibo', homepage: '' },
   { name: 'steerduino', language: 'Python', stargazers_count: 1, pushed_at: '2026-06-25T00:00:00Z', description: 'Python and arduino based pxn v10 ultra steering wheel using project', html_url: 'https://github.com/Nurmuhammad-Xusanov/steerduino', homepage: '' },
-  { name: 'M86-tool', language: 'Python', stargazers_count: 0, pushed_at: '2026-10-17T00:00:00Z', description: 'Automotive ECU diagnostic and flashing utility supporting OBD-II and UDS', html_url: 'https://github.com/Nurmuhammad-Xusanov/M86-tool', homepage: '' },
+  { name: 'M86-tool', language: 'Python', stargazers_count: 0, pushed_at: '2026-10-17T00:00:00Z', description: 'Automotive ECU diagnostic and flashing utility supporting OBD-II and UDS protocols', html_url: 'https://github.com/Nurmuhammad-Xusanov/M86-tool', homepage: '' },
   { name: 'automotive-ecu-binary-analysis-notes', language: 'Markdown', stargazers_count: 0, pushed_at: '2026-11-21T00:00:00Z', description: 'Technical notes and methodology on automotive ECU firmware static analysis, memory mapping, and embedded protocol reverse engineering', html_url: 'https://github.com/Nurmuhammad-Xusanov/automotive-ecu-binary-analysis-notes', homepage: '' },
   { name: 'dotfiles', language: 'QML', stargazers_count: 0, pushed_at: '2026-11-21T00:00:00Z', description: 'Arch Linux + Hyprland environment: Lua architecture, Howdy Face ID PAM biometric integration, convertible hardware hooks & Vantablack/White themes', html_url: 'https://github.com/Nurmuhammad-Xusanov/dotfiles', homepage: '' },
-  { name: 'esp32-multitool', language: 'C++', stargazers_count: 0, pushed_at: '2026-12-08T00:00:00Z', description: 'ESP32-WROOM-32 2.4GHz MultiTool — RF spectrum analyzer & nRF24 on an OLED.', html_url: 'https://github.com/Nurmuhammad-Xusanov/esp32-multitool', homepage: '' },
+  { name: 'esp32-multitool', language: 'C++', stargazers_count: 0, pushed_at: '2026-12-20T00:00:00Z', description: 'ESP32-WROOM-32 2.4 GHz RF spectrum analyzer & wireless diagnostics toolkit on SSD1306 OLED (authorized research)', html_url: 'https://github.com/Nurmuhammad-Xusanov/esp32-multitool', homepage: '' },
   { name: 'oled-scuba-cat', language: 'C', stargazers_count: 0, pushed_at: '2026-12-13T00:00:00Z', description: 'ESP32-S3 + SSD1306 OLED: scuba cat animation and NTP clock', html_url: 'https://github.com/Nurmuhammad-Xusanov/oled-scuba-cat', homepage: '' },
-  { name: 'nrf24l01_remote', language: 'C++', stargazers_count: 0, pushed_at: '2026-06-07T00:00:00Z', description: 'Low-latency 2.4 GHz RF transceiver firmware', html_url: 'https://github.com/Nurmuhammad-Xusanov/nrf24l01_remote', homepage: '' },
+  { name: 'nrf24l01_remote', language: 'C++', stargazers_count: 0, pushed_at: '2026-06-07T00:00:00Z', description: 'Low-latency 2.4 GHz wireless transceiver firmware for AVR/Arduino using nRF24L01+', html_url: 'https://github.com/Nurmuhammad-Xusanov/nrf24l01_remote', homepage: '' },
   { name: 'UstaTop', language: 'Blade', stargazers_count: 0, pushed_at: '2026-11-22T00:00:00Z', description: 'Full-stack on-demand craftsman & technician service marketplace built with Laravel 12, Blade, Tailwind CSS & PostgreSQL', html_url: 'https://github.com/Nurmuhammad-Xusanov/UstaTop', homepage: '' },
-  { name: 'desk-buddy-upgraded', language: 'C++', stargazers_count: 0, pushed_at: '2026-05-25T00:00:00Z', description: 'ESP32 OLED desk companion', html_url: 'https://github.com/Nurmuhammad-Xusanov/desk-buddy-upgraded', homepage: '' },
-  { name: 'pdfreader', language: 'Python', stargazers_count: 0, pushed_at: '2026-10-20T00:00:00Z', description: 'Fast native desktop document utility optimized for touchscreen gestures', html_url: 'https://github.com/Nurmuhammad-Xusanov/pdfreader', homepage: '' },
-  { name: 'focus-timer-cli', language: 'C', stargazers_count: 0, pushed_at: '2026-02-05T00:00:00Z', description: 'Minimalist C CLI focus timer', html_url: 'https://github.com/Nurmuhammad-Xusanov/focus-timer-cli', homepage: '' },
-  { name: 'eclipse-core', language: 'Python', stargazers_count: 1, pushed_at: '2026-02-09T00:00:00Z', description: 'Telegram bot for downloading media without ads', html_url: 'https://github.com/Nurmuhammad-Xusanov/eclipse-core', homepage: '' },
-  { name: 'Twitter-clone-x', language: 'TypeScript', stargazers_count: 0, pushed_at: '2026-02-11T00:00:00Z', description: 'Twitter clone using Next.js', html_url: 'https://github.com/Nurmuhammad-Xusanov/Twitter-clone-x', homepage: 'https://twitter-clone-x-three.vercel.app' },
-  { name: 'hyprland-conf', language: 'Shell', stargazers_count: 0, pushed_at: '2026-06-20T00:00:00Z', description: 'Custom Omarchy & Hyprland configuration files', html_url: 'https://github.com/Nurmuhammad-Xusanov/hyprland-conf', homepage: '' }
+  { name: 'desk-buddy-upgraded', language: 'C++', stargazers_count: 0, pushed_at: '2026-05-25T00:00:00Z', description: 'Interactive ESP32 & SSD1306 OLED desk companion with state-machine animations', html_url: 'https://github.com/Nurmuhammad-Xusanov/desk-buddy-upgraded', homepage: '' },
+  { name: 'pdfreader', language: 'Python', stargazers_count: 0, pushed_at: '2026-10-20T00:00:00Z', description: 'Lightweight native desktop PDF reader optimized for Wayland and touchscreen gestures', html_url: 'https://github.com/Nurmuhammad-Xusanov/pdfreader', homepage: '' },
+  { name: 'focus-timer-cli', language: 'C', stargazers_count: 0, pushed_at: '2026-02-05T00:00:00Z', description: 'Zero-dependency Pomodoro and deep-work CLI timer written in pure C', html_url: 'https://github.com/Nurmuhammad-Xusanov/focus-timer-cli', homepage: '' },
+  { name: 'eclipse-core', language: 'Python', stargazers_count: 1, pushed_at: '2026-02-09T00:00:00Z', description: 'Eclipse Core is my own telegram bot for downloading media from instagram without any ads', html_url: 'https://github.com/Nurmuhammad-Xusanov/eclipse-core', homepage: '' },
+  { name: 'Twitter-clone-x', language: 'TypeScript', stargazers_count: 0, pushed_at: '2026-02-11T00:00:00Z', description: 'Twitter clone using Next js', html_url: 'https://github.com/Nurmuhammad-Xusanov/Twitter-clone-x', homepage: 'https://twitter-clone-x-three.vercel.app' },
+  { name: 'hyprland-conf', language: 'Shell', stargazers_count: 0, pushed_at: '2026-06-20T00:00:00Z', description: 'my own modded omarchy config files', html_url: 'https://github.com/Nurmuhammad-Xusanov/hyprland-conf', homepage: '' }
 ];

@@ -1020,7 +1020,7 @@ function executeVimCommand(raw) {
   } else if (cmd === 'q' || cmd === 'q!' || cmd === 'wq' || cmd === 'quit') {
     showCmdMessage('E37: No write since last change — hire Nurmukhammad first', true);
   } else if (cmd === 'sync') {
-    localStorage.removeItem('nismo_portfolio_gh_v1');
+    localStorage.removeItem('nismo_portfolio_gh_v2');
     triggerGitHubSync();
     showCmdMessage('Syncing live GitHub repositories...');
   } else {
