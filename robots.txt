@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://nurmuhammad-portfolio.pages.dev/sitemap.xml
