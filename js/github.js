@@ -1,6 +1,6 @@
 import { GITHUB_USERNAME, FEATURED_PROJECTS, FALLBACK_USER, FALLBACK_REPOS } from './data.js';
 
-const CACHE_KEY = 'nismo_portfolio_gh_v2';
+const CACHE_KEY = 'nismo_portfolio_gh_v3';
 const CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
 
 function inferCategory(repo) {

@@ -57,7 +57,7 @@ export const FEATURED_PROJECTS = {
   'steerlink': {
     featured: true,
     category: 'embedded',
-    tagline: 'STM32 + nRF24L01+ teleoperated RC car with PXN V10 wheel & ESP32-CAM FPV',
+    tagline: 'STM32 + nRF24L01+ RC car with PXN V10 & FPV',
     telemetryMode: 'ffb',
     telemetryLabel: 'STEERLINK // STM32 + nRF24L01+ + FREERTOS',
     stack: ['STM32', 'FreeRTOS', 'nRF24L01+', 'ESP32-CAM', 'KiCad', 'Python'],
@@ -73,7 +73,7 @@ export const FEATURED_PROJECTS = {
   'zvu': {
     featured: true,
     category: 'linux',
-    tagline: 'Lightweight ad-free Yandex Music client for terminal (Rust) & Android (3.1 MB APK)',
+    tagline: 'Ad-free Yandex Music CLI (Rust) & Android app',
     telemetryMode: 'hypr',
     telemetryLabel: 'ZVU // RUST RODIO + SYMPHONIA + CAVA',
     stack: ['Rust', 'Kotlin', 'Compose', 'Media3', 'cava', 'Sixel/Kitty'],
@@ -89,7 +89,7 @@ export const FEATURED_PROJECTS = {
   'mibo': {
     featured: true,
     category: 'embedded',
-    tagline: 'ESP32-S3 virtual pet keychain with 1.3" OLED, MPU6050 IMU & 3D printed case',
+    tagline: 'ESP32-S3 OLED virtual pet keychain & 3D case',
     telemetryMode: 'oled',
     telemetryLabel: 'SH1106 128x64 SPI OLED // MPU6050 IMU',
     stack: ['C++', 'ESP32-S3', 'SH1106 OLED', 'MPU6050', 'I2C/SPI', '3D CAD'],

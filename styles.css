@@ -633,7 +633,7 @@ body.booting .hypr-window {
 }
 .md-work-row {
   display: inline-grid;
-  grid-template-columns: 16px minmax(140px, 195px) 1fr;
+  grid-template-columns: 14px 168px minmax(0, 1fr);
   gap: 8px;
   width: 100%;
   align-items: baseline;
@@ -655,6 +655,9 @@ body.booting .hypr-window {
 }
 .md-work-desc {
   color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Neovim Footer (Statusline + Command Line) */
