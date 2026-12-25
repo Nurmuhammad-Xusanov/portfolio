@@ -1,15 +1,16 @@
 # portfolio
 
-Personal portfolio built around my Arch Linux (Omarchy) + Hyprland + Neovim setup.
+My personal site at [nurmuhammad-portfolio.pages.dev](https://nurmuhammad-portfolio.pages.dev), styled after my Arch Linux (Omarchy), Hyprland, and Neovim desktop.
 
 ## Stack
 
-- Vanilla HTML, CSS, ES Modules (zero build step, zero runtime dependencies)
-- GitHub REST API with `localStorage` cache + offline fallback
-- Web Audio API stereo `AnalyserNode` (`cava` visualizer) + Canvas telemetry scopes
+- Vanilla HTML, CSS, and ES modules with no build step and no runtime dependencies
+- GitHub REST API with `localStorage` caching and an offline fallback
+- Web Audio API stereo `AnalyserNode` for the `cava` visualizer and Canvas telemetry views
+- Cloudflare Pages Functions in `functions/`
 
-## Local
+## Local dev
 
-```sh
+```bash
 python3 -m http.server 4173
 ```
